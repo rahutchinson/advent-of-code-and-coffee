@@ -268,3 +268,18 @@ a:hover { color: var(--crema); }
   .brews { grid-template-columns: 1fr; }
   .b-fields { grid-template-columns: 1fr 1fr; }
 }
+
+/* ── owner mode ── */
+.sb-sync { color: var(--espresso); font-weight: 600; }
+.sb-sync.ok { background: var(--pine); }
+.sb-sync.busy { background: var(--steam); }
+.sb-sync.bad { background: var(--cherry); }
+body.owner .sb-app { background: var(--star); }
+.a-edit { margin-top: 10px; }
+.aoc-form .b-group:first-of-type { margin-top: 10px; }
+.pane-aoc button {
+  font: inherit; cursor: pointer; padding: 2px 12px;
+  background: var(--star); color: var(--espresso); border: 1px solid var(--star);
+}
+.pane-aoc button.ghost { background: none; color: var(--crema); border-color: var(--grounds); }
+.pane-aoc button:disabled { opacity: .5; cursor: progress; }

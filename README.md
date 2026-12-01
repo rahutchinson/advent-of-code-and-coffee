@@ -11,21 +11,30 @@ Live at **https://rahutchinson.github.io/advent-of-code-and-coffee/**
 
 Solutions live in [rahutchinson/advent-of-code](https://github.com/rahutchinson/advent-of-code).
 
+## Two versions
+
+| | where | what it does |
+|---|---|---|
+| **public** | https://rahutchinson.github.io/advent-of-code-and-coffee/ | Read-only. Anyone can look. |
+| **private** | http://ryan-optiplex-3080:8794/ (Tailscale/LAN only) | Same page with owner mode on: rate brews, log puzzles. |
+
+The private site is `server/aocc_server.py` (Python stdlib) running from a git checkout on the Optiplex
+as the `aocc` systemd user service. Saves edit `data/<year>.json`, commit, and a background worker pushes
+to GitHub, which republishes the public site. The badge in the status bar shows whether your latest
+save is out yet. It also pulls every 5 minutes, so edits pushed from elsewhere show up.
+
+Deploy or update it with `server/deploy.sh` (needs Tailscale SSH approval the first time).
+
 ## Rating brews
 
-Each coffee gets two brews. Open a day, hit **Rate brew 1**, and fill in grind, temp, steep, when it
-finished, a 1–10 rating and whether it tasted sour or bitter. Brew 2 opens pre-filled with a suggested
-adjustment based on brew 1. The coffee's overall rating is the average of its rated brews.
-
-Saving commits straight to `data/<year>.json` through the GitHub API. The first save asks for a
-[fine-grained token](https://github.com/settings/personal-access-tokens/new) with **Contents: read and
-write** on this repo only. It's kept in that browser's localStorage ("Forget GitHub token" clears it).
-Every github.io page under your account shares that storage, which is why the token should be scoped
-to this one repo.
+Each coffee gets two brews. On the private site, open a day and hit **Rate brew 1**: grind, temp,
+steep, when it finished, a 1–10 rating, and whether it tasted sour or bitter. Brew 2 opens pre-filled
+with a suggested adjustment based on brew 1. The coffee's overall rating is the average of its brews.
+**Edit puzzle** on the same page logs the title, stars, difficulty, notes and solution link.
 
 ## Logging a day
 
-Edit `data/<year>.json` and push. Every field is optional, so log what you have:
+Use the private site, or edit `data/<year>.json` by hand and push. Every field is optional:
 
 ```json
 {

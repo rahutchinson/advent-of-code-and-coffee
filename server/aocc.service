@@ -1,0 +1,13 @@
+[Unit]
+Description=advent of code + coffee, private owner site (port 8794)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/code/advent-of-code-and-coffee
+ExecStart=/usr/bin/python3 -u %h/code/advent-of-code-and-coffee/server/aocc_server.py
+Environment=AOCC_PORT=8794
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

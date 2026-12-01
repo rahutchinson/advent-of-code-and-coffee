@@ -5,7 +5,7 @@
   const pad = (n) => String(n).padStart(2, "0");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const state = { years: [], year: null, data: null, byDay: new Map(), sel: 1, cache: new Map(), editing: null, open: 0 };
+  const state = { years: [], year: null, data: null, byDay: new Map(), sel: 1, cache: new Map(), editing: null, editingAoc: false, open: 0 };
 
   // ── time: doors open at midnight US Eastern (UTC-5 in December) ──
   const EST_OFFSET = 5 * 3600e3;
@@ -215,7 +215,6 @@
     const e = entry(d);
     const { aoc, coffee } = state.data;
     const open = d <= unlockedThrough(state.year, totalDays());
-    const dataFile = `data/${state.year}.json`;
 
     // aoc pane
     let a = `<fieldset class="pane pane-aoc"><legend>advent of code <span class="dim">day ${pad(d)}</span></legend>`;
@@ -225,13 +224,18 @@
       a += `<p class="title-big">Sealed</p><p class="empty">Unlocks at midnight Eastern on December ${d}.</p>`;
     } else {
       const x = e.aoc || {};
+      if (OWNER && state.editingAoc) {
+        a += `<p class="title-big">${esc(x.title || `Day ${d}`)}</p>${aocForm(d, x)}`;
+      } else {
       a += `<p class="title-big">${esc(x.title || `Day ${d}`)}</p><dl class="kv">`;
       a += `<dt>stars</dt><dd>${isSolvedOnly(x) ? '<span class="k-green">✓ solved</span>' : starsHTML(x, d)}</dd>`;
       a += `<dt>difficulty</dt><dd>${x.difficulty != null ? `${bar(x.difficulty, 10, 10, "on-blu")} ${x.difficulty}/10` : '<span class="dim">not rated</span>'}</dd>`;
       if (x.solution) a += `<dt>solution</dt><dd><a href="${esc(x.solution)}" rel="noopener">${esc(x.solution.replace(/^https?:\/\/(www\.)?github\.com\//, ""))}</a></dd>`;
       a += `<dt>puzzle</dt><dd><a href="https://adventofcode.com/${state.year}/day/${d}" rel="noopener">adventofcode.com/${state.year}/day/${d}</a></dd>`;
       a += `</dl>`;
-      a += x.notes ? `<p class="notes">${esc(x.notes)}</p>` : `<p class="empty">No notes yet. Add them under day ${d} in <code>${dataFile}</code>.</p>`;
+      a += x.notes ? `<p class="notes">${esc(x.notes)}</p>` : `<p class="empty">No notes yet.</p>`;
+      if (OWNER) a += `<button type="button" class="ghost a-edit" data-aoc-edit>Edit puzzle</button>`;
+      }
     }
     a += `</fieldset>`;
 
@@ -242,7 +246,7 @@
     } else if (!open) {
       c += `<p class="title-big">Sealed</p><p class="empty">Door ${d} stays shut until December ${d}.</p>`;
     } else if (!hasCoffee(e.coffee)) {
-      c += `<p class="title-big">Unopened</p><p class="empty">Nothing logged for this cup. Add it under day ${d} in <code>${dataFile}</code>.</p>`;
+      c += `<p class="title-big">Unopened</p><p class="empty">Nothing logged for this cup yet.</p>`;
     } else {
       const x = e.coffee;
       const scale = coffee.ratingScale;
@@ -285,14 +289,12 @@
       </fieldset>`;
     }
     const showBrews = open && d <= coffee.days && hasCoffee(e.coffee) &&
-      (state.year === state.years[0] || brewsOf(e.coffee).length);
+      (OWNER ? state.year === state.years[0] || brewsOf(e.coffee).length : brewsOf(e.coffee).length);
     $("#detail").innerHTML = a + c + r + (showBrews ? brewsPane(e.coffee) : "");
   }
 
-  // ── brews: two per coffee, saved to data/<year>.json on GitHub ──
-  const REPO = "rahutchinson/advent-of-code-and-coffee";
-  const TOKEN_KEY = "aocc.github-token";
-  const getToken = () => localStorage.getItem(TOKEN_KEY) || "";
+  // ── owner mode: served by the private Optiplex server, which sets window.AOCC ──
+  const OWNER = window.AOCC?.mode === "owner";
   const TASTE = [[-2, "sour"], [-1, "a bit sour"], [0, "balanced"], [1, "a bit bitter"], [2, "bitter"]];
   const num = (s) => { const m = String(s ?? "").match(/\d+(\.\d+)?/); return m ? +m[0] : null; };
   const toSecs = (t) => { const m = String(t ?? "").match(/(\d+):(\d\d)/); return m ? +m[1] * 60 + +m[2] : null; };
@@ -331,35 +333,31 @@
     return `<span class="dim">sour</span> ${dots} <span class="dim">bitter</span>`;
   }
 
+  const cells = (name, max, value, from = 1) => [...Array(max - from + 1)].map((_, k) => {
+    const n = k + from;
+    return `<label class="cell${value != null && n <= value && n > 0 ? " on" : ""}"><input type="radio" name="${name}" value="${n}" ${value === n ? "checked" : ""}><span>${n}</span></label>`;
+  }).join("");
+
   function brewCard(i, c) {
     const rec = c.recipe;
     const saved = (c.brews || [])[i];
     const prev = i === 1 ? (c.brews || [])[0] : null;
-    const hint = i === 1 && !saved ? suggestion(prev, rec) : null;
+    const hint = OWNER && i === 1 && !saved ? suggestion(prev, rec) : null;
     const label = `Brew ${i + 1}`;
 
-    if (state.editing === i) {
+    if (OWNER && state.editing === i) {
       const v = saved || (hint ? { ...hint } : recipeDefaults(rec));
       const field = (name, text, ph) =>
         `<label class="b-field"><span>${text}</span><input name="${name}" value="${esc(v[name] || "")}" placeholder="${ph}" autocomplete="off"></label>`;
-      const rate = [...Array(10)].map((_, k) => {
-        const n = k + 1;
-        return `<label class="cell${saved && n <= saved.rating ? " on" : ""}"><input type="radio" name="rating" value="${n}" ${saved && saved.rating === n ? "checked" : ""} required><span>${n}</span></label>`;
-      }).join("");
       const taste = TASTE.map(([k, t]) =>
         `<label class="t-opt"><input type="radio" name="taste" value="${k}" ${saved && saved.taste === k ? "checked" : ""}><span>${t}</span></label>`).join("");
-      const tokenRow = getToken()
-        ? ""
-        : `<label class="b-field b-token"><span>github token</span><input name="token" type="password" placeholder="github_pat_…" autocomplete="off" required></label>
-           <p class="empty">Saving commits to <code>data/${state.year}.json</code>. Make a <a href="https://github.com/settings/personal-access-tokens/new" rel="noopener">fine-grained token</a> with Contents: read and write on <code>advent-of-code-and-coffee</code> only. It stays in this browser.</p>`;
       return `<form class="brew brew-form" data-brew-form="${i}">
         <p class="b-head">${label}</p>
         ${hint ? `<p class="b-hint">${esc(hint.text)}</p>` : ""}
         <div class="b-fields">${field("grind", "grind", "720μm")}${field("temp", "temp", "206°F")}${field("steep", "steep", "2:00")}${field("drain", "done at", "3:15")}</div>
-        <fieldset class="b-group"><legend>rating</legend><div class="cells">${rate}</div></fieldset>
+        <fieldset class="b-group"><legend>rating</legend><div class="cells">${cells("rating", 10, saved?.rating ?? null)}</div></fieldset>
         <fieldset class="b-group"><legend>taste</legend><div class="t-opts">${taste}</div></fieldset>
         <label class="b-field b-notes"><span>notes</span><textarea name="notes" rows="2">${esc(v.notes || "")}</textarea></label>
-        ${tokenRow}
         <div class="b-actions"><button type="submit">Save ${label.toLowerCase()}</button><button type="button" class="ghost" data-brew-cancel>Cancel</button><span class="b-status" role="status"></span></div>
       </form>`;
     }
@@ -373,10 +371,11 @@
         ${saved.taste != null ? `<p class="b-taste">${tasteLine(saved.taste)}</p>` : ""}
         <dl class="kv">${kv}</dl>
         ${saved.notes ? `<p class="notes">${esc(saved.notes)}</p>` : ""}
-        <button type="button" class="ghost" data-brew-edit="${i}">Edit ${label.toLowerCase()}</button>
+        ${OWNER ? `<button type="button" class="ghost" data-brew-edit="${i}">Edit ${label.toLowerCase()}</button>` : ""}
       </div>`;
     }
 
+    if (!OWNER) return `<div class="brew brew-empty"><p class="b-head">${label}</p><p class="empty">Not brewed yet.</p></div>`;
     return `<div class="brew brew-empty">
       <p class="b-head">${label}</p>
       ${hint ? `<p class="b-hint">${esc(hint.text)}</p>` : `<p class="empty">${i === 0 ? "Brew it to the recipe above, then rate it." : "Not brewed yet. Rate brew 1 first to get a suggestion."}</p>`}
@@ -385,107 +384,92 @@
   }
 
   function brewsPane(c) {
-    const forget = getToken() ? `<button type="button" class="ghost b-forget" data-token-forget>Forget GitHub token</button>` : "";
     return `<fieldset class="pane pane-brews"><legend>brews <span class="dim">two per coffee</span></legend>
-      <div class="brews">${brewCard(0, c)}${brewCard(1, c)}</div>${forget}
+      <div class="brews">${brewCard(0, c)}${brewCard(1, c)}</div>
     </fieldset>`;
   }
 
-  async function gh(path, opts = {}) {
-    const res = await fetch(`https://api.github.com/repos/${REPO}/${path}`, {
-      cache: "no-store",
-      ...opts,
-      headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${getToken()}`, ...(opts.headers || {}) },
-    });
-    if (!res.ok) {
-      const err = new Error(`GitHub answered ${res.status}`);
-      err.status = res.status;
-      throw err;
-    }
-    return res.json();
-  }
-  const fromB64 = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), (ch) => ch.charCodeAt(0)));
-  function toB64(str) {
-    const bytes = new TextEncoder().encode(str);
-    let bin = "";
-    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-    return btoa(bin);
-  }
-  async function readRemote(year) {
-    const f = await gh(`contents/data/${year}.json?ref=main`);
-    return { data: JSON.parse(fromB64(f.content)), sha: f.sha };
-  }
-  async function saveBrew(year, day, idx, brew) {
-    for (let attempt = 0; ; attempt++) {
-      const { data, sha } = await readRemote(year);
-      let e = data.entries.find((x) => x.day === day);
-      if (!e) {
-        e = { day };
-        data.entries.push(e);
-        data.entries.sort((a, b) => a.day - b.day);
-      }
-      e.coffee = e.coffee || {};
-      const brews = e.coffee.brews || [];
-      while (brews.length < 2) brews.push(null);
-      brews[idx] = brew;
-      e.coffee.brews = brews;
-      try {
-        await gh(`contents/data/${year}.json`, {
-          method: "PUT",
-          body: JSON.stringify({
-            message: `Day ${day}: brew ${idx + 1} rated ${brew.rating}/10`,
-            content: toB64(JSON.stringify(data, null, 2) + "\n"),
-            sha,
-            branch: "main",
-          }),
-        });
-        return data;
-      } catch (err) {
-        if ((err.status === 409 || err.status === 422) && attempt < 2) continue; // file moved under us: re-read and retry
-        throw err;
-      }
-    }
+  function aocForm(d, x) {
+    const stars = [0, 1, 2].map((n) =>
+      `<label class="t-opt"><input type="radio" name="stars" value="${n}" ${(x.stars || 0) === n ? "checked" : ""}><span>${n ? "★".repeat(n) : "none"}</span></label>`).join("");
+    return `<form class="brew-form aoc-form" data-aoc-form="${d}">
+      <label class="b-field"><span>puzzle title</span><input name="title" value="${esc(x.title || "")}" placeholder="Day ${d}" autocomplete="off"></label>
+      <fieldset class="b-group"><legend>stars</legend><div class="t-opts">${stars}</div></fieldset>
+      <fieldset class="b-group"><legend>difficulty</legend><div class="cells">${cells("difficulty", 10, x.difficulty ?? null)}</div></fieldset>
+      <label class="b-field b-notes"><span>notes</span><textarea name="notes" rows="3">${esc(x.notes || "")}</textarea></label>
+      <label class="b-field b-notes"><span>solution link</span><input name="solution" value="${esc(x.solution || "")}" placeholder="https://github.com/…" autocomplete="off"></label>
+      <div class="b-actions"><button type="submit">Save puzzle</button><button type="button" class="ghost" data-aoc-cancel>Cancel</button><span class="b-status" role="status"></span></div>
+    </form>`;
   }
 
-  async function onBrewSubmit(form) {
-    const i = +form.dataset.brewForm;
+  async function post(path, body) {
+    const res = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const out = await res.json().catch(() => ({ ok: false, error: `server answered ${res.status}` }));
+    if (!out.ok) throw new Error(out.error || `server answered ${res.status}`);
+    return out.data;
+  }
+
+  async function submitForm(form, path, body, done) {
     const status = form.querySelector(".b-status");
-    const fd = new FormData(form);
-    const rating = +fd.get("rating");
-    if (!rating) { status.textContent = "Pick a rating from 1 to 10."; return; }
-    if (fd.get("token")) localStorage.setItem(TOKEN_KEY, String(fd.get("token")).trim());
-    const brew = { date: new Date().toISOString().slice(0, 10), rating };
-    for (const k of ["grind", "temp", "steep", "drain", "notes"]) {
-      const v = String(fd.get(k) || "").trim();
-      if (v) brew[k] = v;
-    }
-    if (fd.get("taste") !== null) brew.taste = +fd.get("taste");
-    const old = (entry(state.sel).coffee?.brews || [])[i];
-    if (old?.date) brew.date = old.date;
-
     form.querySelectorAll("button").forEach((b) => (b.disabled = true));
-    status.textContent = "Saving to GitHub…";
+    status.textContent = "Saving…";
     try {
-      const data = await saveBrew(state.year, state.sel, i, brew);
+      const data = await post(path, body);
       state.cache.set(state.year, data);
       state.data = data;
       state.editing = null;
+      state.editingAoc = false;
       applyVisibility();
       renderAll();
-      const msg = document.querySelector(`.pane-brews .brews > :nth-child(${i + 1}) .b-head`);
-      if (msg) msg.insertAdjacentHTML("afterend", `<p class="b-saved" role="status">Saved brew ${i + 1}. The public page updates in about a minute.</p>`);
+      done();
+      pollSync();
     } catch (err) {
       form.querySelectorAll("button").forEach((b) => (b.disabled = false));
-      if (err.status === 401 || err.status === 403 || err.status === 404) {
-        localStorage.removeItem(TOKEN_KEY);
-        status.textContent = `GitHub rejected the token (${err.status}). Paste a token with Contents write access to this repo.`;
-        if (!form.querySelector("[name=token]")) {
-          form.querySelector(".b-actions").insertAdjacentHTML("beforebegin",
-            `<label class="b-field b-token"><span>github token</span><input name="token" type="password" placeholder="github_pat_…" autocomplete="off" required></label>`);
-        }
-      } else {
-        status.textContent = `Couldn't save: ${err.message}. Your entry is still in the form, so try again.`;
-      }
+      status.textContent = `Couldn't save: ${err.message}. Your entry is still in the form, so try again.`;
+    }
+  }
+
+  function onBrewSubmit(form) {
+    const i = +form.dataset.brewForm;
+    const fd = new FormData(form);
+    const rating = +fd.get("rating");
+    if (!rating) { form.querySelector(".b-status").textContent = "Pick a rating from 1 to 10."; return; }
+    const brew = { rating };
+    for (const k of ["grind", "temp", "steep", "drain", "notes"]) brew[k] = String(fd.get(k) || "");
+    if (fd.get("taste") !== null) brew.taste = +fd.get("taste");
+    const old = (entry(state.sel).coffee?.brews || [])[i];
+    if (old?.date) brew.date = old.date;
+    submitForm(form, "/api/brew", { year: state.year, day: state.sel, idx: i, brew }, () => {
+      document.querySelector(`.pane-brews .brews > :nth-child(${i + 1}) .b-head`)
+        ?.insertAdjacentHTML("afterend", `<p class="b-saved" role="status">Saved brew ${i + 1}.</p>`);
+    });
+  }
+
+  function onAocSubmit(form) {
+    const fd = new FormData(form);
+    const aoc = {
+      title: fd.get("title"), stars: +(fd.get("stars") || 0),
+      difficulty: fd.get("difficulty") ? +fd.get("difficulty") : null,
+      notes: fd.get("notes"), solution: fd.get("solution"),
+    };
+    submitForm(form, "/api/aoc", { year: state.year, day: state.sel, aoc }, () => {});
+  }
+
+  // Sync badge: has the Optiplex pushed our saves to GitHub (and so to the public site) yet?
+  let syncTimer = null;
+  async function pollSync() {
+    if (!OWNER) return;
+    clearTimeout(syncTimer);
+    const el = $("#sync");
+    try {
+      const s = await (await fetch("/api/status", { cache: "no-store" })).json();
+      if (s.lastError) { el.className = "sb-sync bad"; el.textContent = "not published"; el.title = s.lastError; }
+      else if (s.pending) { el.className = "sb-sync busy"; el.textContent = "publishing…"; el.title = "Pushing to GitHub"; }
+      else { el.className = "sb-sync ok"; el.textContent = "published"; el.title = s.lastPush ? `Last push ${s.lastPush}` : "Up to date with GitHub"; }
+      syncTimer = setTimeout(pollSync, s.pending || s.lastError ? 4000 : 60000);
+    } catch {
+      el.className = "sb-sync bad"; el.textContent = "server offline"; el.title = "";
+      syncTimer = setTimeout(pollSync, 15000);
     }
   }
 
@@ -566,6 +550,7 @@
     d = Math.max(1, Math.min(n, d));
     state.sel = d;
     state.editing = null;
+    state.editingAoc = false;
     history.replaceState(null, "", `#${state.year}/${d}`);
     renderSelection();
   }
@@ -580,10 +565,6 @@
 
   async function loadYear(year, day) {
     state.editing = null;
-    if (!state.cache.has(year) && getToken()) {
-      // Owner view: read straight from GitHub so a just-saved brew shows before Pages rebuilds.
-      try { state.cache.set(year, (await readRemote(year)).data); } catch { /* fall back to the published copy */ }
-    }
     if (!state.cache.has(year)) {
       const res = await fetch(`data/${year}.json`, { cache: "no-cache" });
       if (!res.ok) throw new Error(`data/${year}.json: ${res.status}`);
@@ -610,7 +591,8 @@
       return;
     }
     if (ev.target.closest("[data-brew-cancel]")) { state.editing = null; renderDetail(); return; }
-    if (ev.target.closest("[data-token-forget]")) { localStorage.removeItem(TOKEN_KEY); renderDetail(); return; }
+    if (ev.target.closest("[data-aoc-edit]")) { state.editingAoc = true; renderDetail(); document.querySelector(".aoc-form input")?.focus(); return; }
+    if (ev.target.closest("[data-aoc-cancel]")) { state.editingAoc = false; renderDetail(); return; }
     const y = ev.target.closest("[data-year]");
     if (y) return loadYear(+y.dataset.year);
     const d = ev.target.closest("[data-day]");
@@ -618,10 +600,12 @@
   });
   document.addEventListener("submit", (ev) => {
     const f = ev.target.closest("[data-brew-form]");
-    if (f) { ev.preventDefault(); onBrewSubmit(f); }
+    if (f) { ev.preventDefault(); onBrewSubmit(f); return; }
+    const g = ev.target.closest("[data-aoc-form]");
+    if (g) { ev.preventDefault(); onAocSubmit(g); }
   });
   document.addEventListener("change", (ev) => {
-    if (ev.target.name !== "rating") return;
+    if (ev.target.name !== "rating" && ev.target.name !== "difficulty") return;
     const v = +ev.target.value;
     ev.target.closest(".cells").querySelectorAll(".cell").forEach((c, k) => c.classList.toggle("on", k < v));
   });
@@ -648,6 +632,12 @@
       const y = m && state.years.includes(+m[1]) ? +m[1] : state.years[0];
       await loadYear(y, m && m[2] ? +m[2] : null);
       setInterval(tick, 1000);
+      if (OWNER) {
+        document.body.classList.add("owner");
+        $("#sync").hidden = false;
+        $(".sb-app").textContent = "aoc+coffee · owner";
+        pollSync();
+      }
     } catch (err) {
       $("#detail").innerHTML = `<fieldset class="pane"><legend>error</legend><p class="empty">Couldn't load the data files (${esc(err.message)}). Serve this folder over HTTP, e.g. <code>python3 -m http.server</code>.</p></fieldset>`;
     }
