@@ -95,7 +95,20 @@
             "drain": "4:20",
             "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
           }
-        }
+        },
+        "brews": [
+          {
+            "date": "2026-12-01",
+            "rating": 7,
+            "taste": 1,
+            "grind": "674μm",
+            "temp": "204°F",
+            "steep": "2:00",
+            "drain": "6:00",
+            "notes": "the brew choked - need to go more coarse"
+          },
+          null
+        ]
       }
     },
     {
