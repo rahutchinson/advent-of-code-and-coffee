@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>advent of code &amp; coffee</title>
+<meta name="description" content="Daily log of Advent of Code puzzles and the Onyx advent coffee calendar.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="screen">
+
+  <header class="statusbar" aria-label="Status">
+    <span class="sb-app">aoc+coffee</span>
+    <nav class="sb-years" id="years" aria-label="Year"></nav>
+    <span class="sb-fill"></span>
+    <span class="sb-clock" id="countdown"></span>
+  </header>
+
+  <section class="hero">
+    <pre class="banner" aria-label="advent of code and coffee">▄▀▄ █▀▄ █   █ █▀▀ █▄  █ ▀█▀    █▀█ █▀▀    █▀▀ █▀█ █▀▄ █▀▀     ▄     █▀▀ █▀█ █▀▀ █▀▀ █▀▀ █▀▀
+█▀█ █ █  █ █  █▀  █ ▀▄█  █     █ █ █▀     █   █ █ █ █ █▀     ▀█▀    █   █ █ █▀  █▀  █▀  █▀
+▀ ▀ ▀▀    ▀   ▀▀▀ ▀   ▀  ▀     ▀▀▀ ▀      ▀▀▀ ▀▀▀ ▀▀  ▀▀▀           ▀▀▀ ▀▀▀ ▀   ▀   ▀▀▀ ▀▀▀</pre>
+    <p class="tagline" id="tagline"></p>
+  </section>
+
+  <section class="top">
+    <fieldset class="pane pane-tree">
+      <legend>tree <span class="dim">stars</span></legend>
+      <pre class="art" id="tree" aria-label="Advent of Code stars tree"></pre>
+      <p class="caption" id="tree-caption"></p>
+    </fieldset>
+    <fieldset class="pane pane-mug">
+      <legend>mug <span class="dim">coffees</span></legend>
+      <pre class="art" id="mug" aria-label="Coffee mug"></pre>
+      <p class="caption" id="mug-caption"></p>
+    </fieldset>
+    <fieldset class="pane pane-stats">
+      <legend>stats</legend>
+      <div id="stats"></div>
+    </fieldset>
+  </section>
+
+  <fieldset class="pane">
+    <legend>calendar <span class="dim" id="cal-hint">pick a door</span></legend>
+    <div class="calendar" id="calendar" role="grid" aria-label="Days of December"></div>
+    <p class="legend-row">
+      <span class="k-gold">★★</span> both parts
+      <span class="k-silver">★</span> part one
+      <span class="k-green">✓</span> solved
+      <span class="k-cup">▄</span> coffee rating
+      <span class="dim">░ still sealed</span>
+    </p>
+  </fieldset>
+
+  <section class="detail" id="detail" aria-live="polite"></section>
+
+  <fieldset class="pane">
+    <legend>ledger</legend>
+    <div class="ledger" id="ledger"></div>
+  </fieldset>
+
+  <footer class="keybar" aria-label="Keyboard shortcuts">
+    <span><kbd>←→</kbd>day</span>
+    <span><kbd>↑↓</kbd>week</span>
+    <span><kbd>[ ]</kbd>year</span>
+    <span><kbd>t</kbd>today</span>
+    <span class="kb-fill"></span>
+    <a href="https://adventofcode.com" rel="noopener">adventofcode.com</a>
+    <a href="https://onyxcoffeelab.com" rel="noopener">onyxcoffeelab.com</a>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

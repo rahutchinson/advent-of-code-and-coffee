@@ -1,0 +1,26 @@
+{
+  "year": 2026,
+  "aoc": { "days": 12, "language": "Go", "repo": "" },
+  "coffee": { "days": 24, "ratingScale": 10, "calendar": "Onyx Coffee Lab advent calendar" },
+  "entries": [
+    {
+      "day": 1,
+      "aoc": {
+        "title": "",
+        "stars": 0,
+        "difficulty": null,
+        "notes": "",
+        "solution": ""
+      },
+      "coffee": {
+        "name": "",
+        "origin": "",
+        "process": "",
+        "tasting": [],
+        "brew": "",
+        "rating": null,
+        "notes": ""
+      }
+    }
+  ]
+}

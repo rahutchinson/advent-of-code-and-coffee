@@ -1,0 +1,29 @@
+{
+  "year": 2023,
+  "aoc": { "days": 25, "language": "Go" },
+  "coffee": { "days": 24, "ratingScale": 5, "calendar": "Onyx Coffee Lab advent calendar" },
+  "entries": [
+    { "day": 1, "aoc": { "solved": true },
+      "coffee": { "name": "Framily", "process": "Washed", "rating": 3, "aroma": "lovely", "brew": "Drip, 56g : 900g on Gold", "notes": "Fairly clean. Great daily coffee." } },
+    { "day": 2, "aoc": { "solved": true },
+      "coffee": { "name": "Kenya Gichathaini AA", "origin": "Kenya", "rating": 2, "aroma": "botanical", "tasting": ["green grape"], "brew": "Hario Switch, 25g : 400g", "notes": "Certainly sweet. Think I ground too coarse." } },
+    { "day": 3, "aoc": { "solved": true },
+      "coffee": { "name": "Ethiopia Hambela Bishan Fugu", "origin": "Ethiopia", "process": "Washed", "rating": 4, "brew": "Hario Switch, 25g : 400g", "notes": "Much more juice than yesterday. One of the best washed I've had." } },
+    { "day": 4, "aoc": { "solved": true },
+      "coffee": { "name": "Colombia Aponte Village", "origin": "Colombia", "rating": 3, "aroma": "botanical", "tasting": ["silky"], "brew": "V60 Switch, 34g : 540g, 100g bloom 40s", "notes": "Great mouthfeel. First batch was too fine." } },
+    { "day": 5, "aoc": { "solved": true },
+      "coffee": { "name": "Mexico Puebla Zapotitlan #2", "origin": "Mexico", "rating": 2, "aroma": "sweet", "brew": "V60 Switch, 24g : 380g, 100g bloom 40s", "notes": "First brew was bad, second not too bad. Sweet with fruit acid." } },
+    { "day": 6, "aoc": { "solved": true },
+      "coffee": { "name": "Costa Rica Las Lajas Black Honey", "origin": "Costa Rica", "process": "Honey", "rating": 3, "aroma": "rich", "tasting": ["chocolate"], "brew": "V60 Switch, 25g : 400g", "notes": "Best brew so far. Clean and sweet, chocolate but not in a bad way." } },
+    { "day": 7, "aoc": { "solved": true },
+      "coffee": { "name": "Burundi Long Miles Gaharo Hill", "origin": "Burundi", "rating": 3, "aroma": "sweet", "tasting": ["grapefruit"], "brew": "V60 Switch, 25g : 400g, open bloom then 2 min steep", "notes": "Surprisingly got grapefruit. Great cup." } },
+    { "day": 8, "aoc": { "solved": true },
+      "coffee": { "name": "Guatemala Finca Travesia Natural", "origin": "Guatemala", "process": "Natural", "rating": 2, "notes": "Funky. Think I went too fine, need to come back to it." } },
+    { "day": 9, "aoc": { "solved": true },
+      "coffee": { "name": "El Salvador Santa Rosa Honey", "origin": "El Salvador", "process": "Honey", "rating": 3, "aroma": "cotton candy", "brew": "Hario Switch, 25g : 400g, ~4 min", "notes": "Yummy. Another good honey coffee." } },
+    { "day": 10, "aoc": { "solved": true } },
+    { "day": 11, "aoc": { "solved": true },
+      "coffee": { "name": "El Salvador Santa Rosa", "origin": "El Salvador", "rating": 3, "brew": "Drip, 35g : 560g on Gold", "notes": "Don't get many of the tasting notes but well balanced." } },
+    { "day": 12, "aoc": { "solved": true } }
+  ]
+}
