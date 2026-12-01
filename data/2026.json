@@ -112,7 +112,16 @@
             "drain": "6:00",
             "notes": "the brew choked - need to go more coarse"
           },
-          null
+          {
+            "date": "2026-12-01",
+            "rating": 8,
+            "taste": 0,
+            "grind": "760μm",
+            "temp": "204°F",
+            "steep": "1:45",
+            "drain": "6:00",
+            "notes": "still choked"
+          }
         ]
       }
     },
