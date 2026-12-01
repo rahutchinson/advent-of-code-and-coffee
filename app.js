@@ -59,7 +59,21 @@
     const s = starCount(a);
     if (s >= 2) return `<span class="k-gold">★★</span>`;
     if (s === 1) return `<span class="k-silver">★</span><span class="t-shut">☆</span>`;
+    if (a && a.started) return `<span class="k-silver" title="in progress">··</span>`;
     return `<span class="t-shut">☆☆</span>`;
+  }
+
+  // "first commit 2h 14m after unlock" (puzzles drop at midnight US Eastern)
+  function commitLine(day, x) {
+    const t = Date.parse(x.firstCommit);
+    if (isNaN(t)) return esc(x.firstCommit);
+    const unlock = Date.UTC(state.year, 11, day) + EST_OFFSET;
+    const mins = Math.round((t - unlock) / 60000);
+    const when = new Date(t).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    if (mins < 0) return esc(when);
+    const h = Math.floor(mins / 60), m = mins % 60;
+    const after = h >= 48 ? `${Math.round(h / 24)} days` : h ? `${h}h ${m}m` : `${m}m`;
+    return `${esc(when)} <span class="dim">${after} after unlock</span>`;
   }
 
   // ── tree: one ornament per puzzle day ──
@@ -230,7 +244,9 @@
       a += `<p class="title-big">${esc(x.title || `Day ${d}`)}</p><dl class="kv">`;
       a += `<dt>stars</dt><dd>${isSolvedOnly(x) ? '<span class="k-green">✓ solved</span>' : starsHTML(x, d)}</dd>`;
       a += `<dt>difficulty</dt><dd>${x.difficulty != null ? `${bar(x.difficulty, 10, 10, "on-blu")} ${x.difficulty}/10` : '<span class="dim">not rated</span>'}</dd>`;
-      if (x.solution) a += `<dt>solution</dt><dd><a href="${esc(x.solution)}" rel="noopener">${esc(x.solution.replace(/^https?:\/\/(www\.)?github\.com\//, ""))}</a></dd>`;
+      if (x.firstCommit) a += `<dt>committed</dt><dd>${commitLine(d, x)}</dd>`;
+      if (x.language && x.language !== aoc.language) a += `<dt>language</dt><dd>${esc(x.language)}</dd>`;
+      if (x.solution && (OWNER || !aoc.repoPrivate)) a += `<dt>solution</dt><dd><a href="${esc(x.solution)}" rel="noopener">${esc(x.solution.replace(/^https?:\/\/(www\.)?github\.com\//, ""))}</a></dd>`;
       a += `<dt>puzzle</dt><dd><a href="https://adventofcode.com/${state.year}/day/${d}" rel="noopener">adventofcode.com/${state.year}/day/${d}</a></dd>`;
       a += `</dl>`;
       a += x.notes ? `<p class="notes">${esc(x.notes)}</p>` : `<p class="empty">No notes yet.</p>`;

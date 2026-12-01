@@ -23,6 +23,19 @@ as the `aocc` systemd user service. Saves edit `data/<year>.json`, commit, and a
 to GitHub, which republishes the public site. The badge in the status bar shows whether your latest
 save is out yet. It also pulls every 5 minutes, so edits pushed from elsewhere show up.
 
+### Puzzle tracking
+
+`tools/aoc_track.py` runs on the Optiplex every 10 minutes in December (`aoc-track.timer`). It pulls the
+private solutions repo [rahutchinson/advent-of-code](https://github.com/rahutchinson/advent-of-code) and
+reads `<year>/dayN/`:
+
+- a day folder (or `dayN*.go` file) with code = started
+- code that prints or names `Part 1` = ★, `Part 2` = ★★ (commented-out lines don't count)
+- first commit time = when you solved it, shown as time after unlock
+
+It sends that to the private server, which merges it (stars only go up, your notes are kept) and
+publishes. Only stars, times and language go public. Solution links show only on the private site.
+
 Deploy or update it with `server/deploy.sh` (needs Tailscale SSH approval the first time).
 
 ## Rating brews

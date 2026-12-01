@@ -1,0 +1,9 @@
+[Unit]
+Description=advent of code + coffee: read AoC progress from the solutions repo
+After=network-online.target aocc.service
+Wants=aocc.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/code/advent-of-code-and-coffee
+ExecStart=/usr/bin/python3 %h/code/advent-of-code-and-coffee/tools/aoc_track.py

@@ -148,6 +148,39 @@ def apply_aoc(body):
         return data
 
 
+def apply_aoc_sync(body):
+    """Merge what tools/aoc_track.py read from the solutions repo. Hand-entered title/notes/difficulty
+    are kept; stars only go up (so a manual ★★ isn't undone by a missed "part 2" marker)."""
+    year = int(body["year"])
+    if year not in years():
+        raise ValueError("unknown year")
+    changed = []
+    with write_lock:
+        data = load(year)
+        for day_s, info in body["days"].items():
+            day = int(day_s)
+            if not 1 <= day <= data["aoc"]["days"]:
+                continue
+            e = entry_for(data, day)
+            old = dict(e.get("aoc") or {})
+            new = dict(old)
+            stars = int(info.get("stars") or 0)
+            if not 0 <= stars <= 2:
+                continue
+            new["stars"] = max(int(old.get("stars") or 0), stars)
+            new["started"] = True
+            for k in ("language", "solution", "firstCommit", "lastCommit"):
+                v = text(info.get(k), 300)
+                if v:
+                    new[k] = v
+            if new != old:
+                e["aoc"] = new
+                changed.append(f"day {day} {'★' * new['stars'] or 'started'}")
+        if changed:
+            save(year, data, "AoC sync: " + ", ".join(changed))
+        return {"changed": changed}
+
+
 # ── git sync worker: push our commits, pull anything pushed from elsewhere ──
 
 def sync_loop():
@@ -217,17 +250,19 @@ class Handler(SimpleHTTPRequestHandler):
         return super().do_GET()
 
     def do_POST(self):
-        routes = {"/api/brew": apply_brew, "/api/aoc": apply_aoc}
+        routes = {"/api/brew": apply_brew, "/api/aoc": apply_aoc, "/api/aoc-sync": apply_aoc_sync}
         fn = routes.get(self.path)
         if not fn:
             return self.send_error(HTTPStatus.NOT_FOUND)
         try:
             n = int(self.headers.get("Content-Length", 0))
-            if n > 20000:
+            if n > 100000:
                 raise ValueError("request too large")
             body = json.loads(self.rfile.read(n) or b"{}")
-            data = fn(body)
-            self.send_json({"ok": True, "data": data})
+            result = fn(body)
+            if fn is apply_aoc_sync:
+                return self.send_json({"ok": True, **result})
+            self.send_json({"ok": True, "data": result})
         except (ValueError, KeyError, TypeError, json.JSONDecodeError) as err:
             self.send_json({"ok": False, "error": str(err)}, HTTPStatus.BAD_REQUEST)
         except RuntimeError as err:

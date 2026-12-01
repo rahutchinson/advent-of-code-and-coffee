@@ -3,7 +3,8 @@
   "aoc": {
     "days": 12,
     "language": "Go",
-    "repo": ""
+    "repo": "rahutchinson/advent-of-code",
+    "repoPrivate": true
   },
   "coffee": {
     "days": 24,

@@ -1,0 +1,9 @@
+[Unit]
+Description=Check AoC progress every 10 minutes in December
+
+[Timer]
+OnCalendar=*-12-* *:0/10
+Persistent=true
+
+[Install]
+WantedBy=timers.target
