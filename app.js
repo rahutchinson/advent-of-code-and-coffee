@@ -255,9 +255,17 @@
         .map(([k, v]) => `<div class="spec"><span class="dim">${k}</span><b>${esc(v)}</b></div>`).join("");
       const steps = (rec.steps || [])
         .map(([t, s], i, arr) => `<li><span class="r-t">${esc(t)}</span><span class="r-rail">${i === arr.length - 1 ? "└─" : "├─"}</span><span>${esc(s)}</span></li>`).join("");
+      const o = rec.onyx;
+      const orig = o
+        ? `<div class="r-orig"><p class="r-head">onyx original <span class="dim">${esc(o.brewer)}${o.filter ? `, ${esc(o.filter)} filter` : ""}</span></p>
+            <p class="dim">${esc(o.dose)} : ${esc(o.water)}, ${esc(o.temp)}, ${esc(o.grind)}</p>
+            <ol class="steps">${o.pours
+              .map(([t, kind, g]) => `<li><span class="r-t">${esc(t)}</span><span class="r-rail">├─</span><span>${esc(kind)} to ${g}g</span></li>`)
+              .join("")}<li><span class="r-t">${esc(o.drain)}</span><span class="r-rail">└─</span><span>drained</span></li></ol></div>`
+        : "";
       r = `<fieldset class="pane pane-recipe"><legend>recipe <span class="dim">${esc(rec.brewer || "")}</span></legend>
         <div class="specs">${spec}</div>
-        <ol class="steps">${steps}</ol>
+        <div class="r-cols"><div><p class="r-head">switch</p><ol class="steps">${steps}</ol></div>${orig}</div>
         ${rec.why ? `<p class="notes">${esc(rec.why)}</p>` : ""}
         ${rec.source ? `<p class="r-src dim">converted from ${esc(rec.source)}</p>` : ""}
       </fieldset>`;
@@ -305,6 +313,11 @@
   function tick() {
     const el = $("#countdown");
     if (!state.data) return;
+    if (unlockedThrough(state.year, totalDays()) !== state.open) {
+      applyVisibility();
+      renderAll();
+      return;
+    }
     const n = estNow();
     const y = n.getUTCFullYear();
     const max = totalDays();
@@ -340,6 +353,14 @@
     renderSelection();
   }
 
+  // Sealed days may already be in the data file (brew guides are published up front).
+  // Drop them so nothing downstream can render a spoiler.
+  function applyVisibility() {
+    const open = unlockedThrough(state.year, totalDays());
+    state.open = open;
+    state.byDay = new Map(state.data.entries.filter((e) => e.day <= open).map((e) => [e.day, e]));
+  }
+
   async function loadYear(year, day) {
     if (!state.cache.has(year)) {
       const res = await fetch(`data/${year}.json`, { cache: "no-cache" });
@@ -348,7 +369,7 @@
     }
     state.year = year;
     state.data = state.cache.get(year);
-    state.byDay = new Map(state.data.entries.map((e) => [e.day, e]));
+    applyVisibility();
     const n = totalDays();
     const today = todayDay(year);
     const lastLogged = Math.max(1, ...state.byDay.keys());

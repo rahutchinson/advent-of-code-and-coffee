@@ -204,3 +204,13 @@ a:hover { color: var(--crema); }
 .r-t { color: var(--star); text-align: right; }
 .r-rail { color: var(--grounds); }
 .r-src { margin: 8px 0 0; font-size: 13px; }
+.r-cols { display: grid; grid-template-columns: 3fr 2fr; gap: 0 24px; margin-top: 14px; }
+.r-cols .steps { margin-top: 4px; }
+.r-head { margin: 0; color: var(--star); }
+.r-orig { border-left: 1px dashed var(--grounds); padding-left: 16px; color: var(--husk); }
+.r-orig p { margin: 0; }
+.r-orig .steps li > span:last-child { color: var(--crema); }
+@media (max-width: 700px) {
+  .r-cols { grid-template-columns: 1fr; gap: 14px; }
+  .r-orig { border-left: 0; padding-left: 0; border-top: 1px dashed var(--grounds); padding-top: 10px; }
+}

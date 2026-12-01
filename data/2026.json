@@ -1,7 +1,15 @@
 {
   "year": 2026,
-  "aoc": { "days": 12, "language": "Go", "repo": "" },
-  "coffee": { "days": 24, "ratingScale": 10, "calendar": "Onyx Coffee Lab advent calendar" },
+  "aoc": {
+    "days": 12,
+    "language": "Go",
+    "repo": ""
+  },
+  "coffee": {
+    "days": 24,
+    "ratingScale": 10,
+    "calendar": "Onyx Coffee Lab advent calendar"
+  },
   "entries": [
     {
       "day": 1,
@@ -18,7 +26,12 @@
         "region": "Nariño",
         "variety": "Field Blend",
         "process": "Red Honey",
-        "tasting": ["honeycrisp apple", "butterscotch", "cherry", "vanilla"],
+        "tasting": [
+          "honeycrisp apple",
+          "butterscotch",
+          "cherry",
+          "vanilla"
+        ],
         "brew": "Hario Switch, 18g : 280g",
         "rating": null,
         "notes": "",
@@ -31,13 +44,1896 @@
           "bloom": "40g / 30s",
           "steep": "2:00",
           "steps": [
-            ["0:00", "Valve closed. Pour 40g, swirl to wet all the grounds."],
-            ["0:30", "Pour to 280g in one steady spiral. Gentle swirl."],
-            ["2:00", "Open the valve and let it drain."],
-            ["~3:15", "Done. If the drain runs past 3:45, go coarser next time."]
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "2:00",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:15",
+              "Done. If the drain runs past 3:45, go coarser next time."
+            ]
           ],
           "why": "Onyx's card is for the Origami: 204°F, 672μm, bloom then three spiral pours, done by 4:20. The Switch steeps with the valve closed, so the water cools in the cone and nothing agitates the bed. Run 2°F hotter to make up for that, and grind one step coarser so the paper doesn't choke when you open the valve. You had this farm on day 4 of 2023 and your first batch was too fine.",
-          "source": "Origami · 18g : 280g · 204°F · 672μm · 4:20"
+          "source": "Origami · 18g : 280g · 204°F · 672μm · 4:20",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "Kalita 185",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "672μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "4:20",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 2,
+      "coffee": {
+        "name": "Ethiopia Anderacha",
+        "origin": "Ethiopia",
+        "region": "Gera",
+        "variety": "Landrace",
+        "process": "Washed",
+        "tasting": [
+          "peach",
+          "chamomile",
+          "apricot",
+          "clove"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "206°F",
+          "grind": "~700μm",
+          "bloom": "40g / 30s",
+          "steep": "2:00",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "2:00",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:15",
+              "Done. If the drain runs past 3:45, go coarser next time."
+            ]
+          ],
+          "why": "Onyx's Origami takes 3:20 to finish. The Switch steeps with the valve closed, so the water cools in the cone and nothing agitates the bed. Run 206°F to make up for that, and grind 50μm coarser so the paper doesn't choke when you open the valve.",
+          "source": "Origami · 18g : 280g · 204°F · 648μm · 3:20",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "v60 Cone",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "648μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "3:20",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 3,
+      "coffee": {
+        "name": "Kenya Kiamwangi AA",
+        "origin": "Kenya",
+        "region": "Nyeri",
+        "variety": "SL28, SL34, Ruiru 11",
+        "process": "Washed",
+        "tasting": [
+          "pomelo",
+          "rose hip",
+          "cranberry",
+          "chrysanthemum"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "206°F",
+          "grind": "~710μm",
+          "bloom": "40g / 30s",
+          "steep": "2:00",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "2:00",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:15",
+              "Done. If the drain runs past 3:45, go coarser next time."
+            ]
+          ],
+          "why": "Onyx's Origami takes 3:30 to finish. The Switch steeps with the valve closed, so the water cools in the cone and nothing agitates the bed. Run 206°F to make up for that, and grind 50μm coarser so the paper doesn't choke when you open the valve.",
+          "source": "Origami · 18g : 280g · 204°F · 660μm · 3:30",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "v60 Cone",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "660μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "3:30",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 4,
+      "coffee": {
+        "name": "India Ginimao",
+        "origin": "India",
+        "region": "Chikmagalur",
+        "variety": "Selection 795",
+        "process": "Washed",
+        "tasting": [
+          "blood orange",
+          "caramel",
+          "pineapple",
+          "almond pastry"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "206°F",
+          "grind": "~735μm",
+          "bloom": "40g / 30s",
+          "steep": "2:00",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "2:00",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:15",
+              "Done. If the drain runs past 3:45, go coarser next time."
+            ]
+          ],
+          "why": "Onyx's Origami takes 3:10 to finish. The Switch steeps with the valve closed, so the water cools in the cone and nothing agitates the bed. Run 206°F to make up for that, and grind 50μm coarser so the paper doesn't choke when you open the valve.",
+          "source": "Origami · 18g : 280g · 204°F · 685μm · 3:10",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "V60 Cone",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "685μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "3:10",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 5,
+      "coffee": {
+        "name": "Framily",
+        "origin": "Ethiopia",
+        "region": "Gedeb",
+        "variety": "Landrace",
+        "process": "Washed",
+        "tasting": [
+          "grilled peach",
+          "earl grey",
+          "milk chocolate",
+          "berries"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "206°F",
+          "grind": "~800μm",
+          "bloom": "40g / 30s",
+          "steep": "2:15",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "2:15",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:30",
+              "Done. If the drain runs past 4:00, go coarser next time."
+            ]
+          ],
+          "why": "Onyx's Origami takes 3:50 to finish. The Switch steeps with the valve closed, so the water cools in the cone and nothing agitates the bed. Run 206°F to make up for that, and grind 60μm coarser so the paper doesn't choke when you open the valve. This one drains slowly even on the Origami, so give it a longer 2:15 steep. You've had this before: day 1 of 2023 (3/5): \"Fairly clean. Great daily coffee\"; day 1 of 2024 (7/10): \"Great cup to kick off. Thought the grind was too big but it was well balanced\".",
+          "source": "Origami · 18g : 280g · 204°F · 740μm · 3:50",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "V60 Cone",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "740μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "3:50",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 6,
+      "coffee": {
+        "name": "Costa Rica Las Lajas Natural",
+        "origin": "Costa Rica",
+        "region": "Central Valley",
+        "variety": "Catuai, Caturra",
+        "process": "Natural",
+        "tasting": [
+          "pineapple",
+          "hibiscus",
+          "blueberry",
+          "milk chocolate"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "204°F",
+          "grind": "~735μm",
+          "bloom": "40g / 30s",
+          "steep": "1:45",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "1:45",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:00",
+              "Done. If the drain runs past 3:30, go coarser next time."
+            ]
+          ],
+          "why": "Natural coffees extract fast. With the valve closed the grounds sit in water the whole time, so keep Onyx's 204°F, grind about 40μm coarser, and drain early at 1:45 so the fruit stays bright and doesn't go muddy. You've had this before: day 8 of 2024 (5/10): \"Smells great, but still not extracting the fine filter grinds right\".",
+          "source": "Origami · 18g : 280g · 204°F · 695μm · 2:45",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "Kalita 185",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "695μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "2:45",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 7,
+      "coffee": {
+        "name": "Ethiopia Bishan Wate",
+        "origin": "Ethiopia",
+        "region": "Guji",
+        "variety": "Heirloom",
+        "process": "Washed",
+        "tasting": [
+          "apricot",
+          "white tea",
+          "honeydew melon"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "206°F",
+          "grind": "~790μm",
+          "bloom": "40g / 30s",
+          "steep": "2:00",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "2:00",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:15",
+              "Done. If the drain runs past 3:45, go coarser next time."
+            ]
+          ],
+          "why": "Onyx's Origami takes 3:20 to finish. The Switch steeps with the valve closed, so the water cools in the cone and nothing agitates the bed. Run 206°F to make up for that, and grind 50μm coarser so the paper doesn't choke when you open the valve.",
+          "source": "Origami · 18g : 280g · 204°F · 740μm · 3:20",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "Cafec Cone",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "740μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "3:20",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 8,
+      "coffee": {
+        "name": "El Salvador Santa Rosa",
+        "origin": "El Salvador",
+        "region": "Chalatenango",
+        "variety": "Pacamara",
+        "process": "Washed",
+        "tasting": [
+          "white grape",
+          "plum",
+          "rose",
+          "milk chocolate"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "206°F",
+          "grind": "~780μm",
+          "bloom": "40g / 30s",
+          "steep": "2:15",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "2:15",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:30",
+              "Done. If the drain runs past 4:00, go coarser next time."
+            ]
+          ],
+          "why": "Onyx's Origami takes 3:40 to finish. The Switch steeps with the valve closed, so the water cools in the cone and nothing agitates the bed. Run 206°F to make up for that, and grind 60μm coarser so the paper doesn't choke when you open the valve. This one drains slowly even on the Origami, so give it a longer 2:15 steep. You've had this before: day 11 of 2023 (3/5): \"Don't get many of the tasting notes but well balanced\".",
+          "source": "Origami · 18g : 280g · 204°F · 720μm · 3:40",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "Cafec Cone",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "720μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "3:40",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 9,
+      "coffee": {
+        "name": "Ethiopia Yirgacheffe Biloya Anaerobic",
+        "origin": "Ethiopia",
+        "region": "Yirgacheffe, Kochere",
+        "variety": "Landrace, JARC Selection - 74158",
+        "process": "Anaerobic Natural",
+        "tasting": [
+          "raspberry",
+          "floral honey",
+          "mandarin orange",
+          "sweet tea"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "204°F",
+          "grind": "~735μm",
+          "bloom": "40g / 30s",
+          "steep": "1:45",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "1:45",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:00",
+              "Done. If the drain runs past 3:30, go coarser next time."
+            ]
+          ],
+          "why": "Anaerobic Natural coffees extract fast. With the valve closed the grounds sit in water the whole time, so keep Onyx's 204°F, grind about 40μm coarser, and drain early at 1:45 so the fruit stays bright and doesn't go muddy.",
+          "source": "Origami · 18g : 280g · 204°F · 695μm · 2:35",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "Cafec Cone",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "695μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "2:35",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 10,
+      "coffee": {
+        "name": "Honduras Claudio Perez",
+        "origin": "Honduras",
+        "region": "San Andrés, Lempira",
+        "variety": "Catuai",
+        "process": "Washed",
+        "tasting": [
+          "asian pear",
+          "pecan",
+          "tangerine",
+          "round"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "206°F",
+          "grind": "~765μm",
+          "bloom": "40g / 30s",
+          "steep": "2:00",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "2:00",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:15",
+              "Done. If the drain runs past 3:45, go coarser next time."
+            ]
+          ],
+          "why": "Onyx's Origami takes 3:20 to finish. The Switch steeps with the valve closed, so the water cools in the cone and nothing agitates the bed. Run 206°F to make up for that, and grind 50μm coarser so the paper doesn't choke when you open the valve.",
+          "source": "Origami · 18g : 280g · 204°F · 715μm · 3:20",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "v60 Cone",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "715μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "3:20",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 11,
+      "coffee": {
+        "name": "Colombia Las Moras Natural",
+        "origin": "Colombia",
+        "region": "Huila",
+        "variety": "Bourbon, Caturra, Colombia",
+        "process": "Natural",
+        "tasting": [
+          "blackberry",
+          "black tea",
+          "bubblegum",
+          "mixed berries"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "204°F",
+          "grind": "~740μm",
+          "bloom": "40g / 30s",
+          "steep": "1:45",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "1:45",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:00",
+              "Done. If the drain runs past 3:30, go coarser next time."
+            ]
+          ],
+          "why": "Natural coffees extract fast. With the valve closed the grounds sit in water the whole time, so keep Onyx's 204°F, grind about 40μm coarser, and drain early at 1:45 so the fruit stays bright and doesn't go muddy.",
+          "source": "Origami · 18g : 280g · 204°F · 700μm · 2:40",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "v60 Cone",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "700μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "2:40",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 12,
+      "coffee": {
+        "name": "Mexico Mazateca Mujeres",
+        "origin": "Mexico",
+        "region": "Sierra Mazateca, Oaxaca",
+        "variety": "Bourbon, Typica",
+        "process": "Washed",
+        "tasting": [
+          "orange",
+          "fig",
+          "milk chocolate",
+          "tonka bean"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "206°F",
+          "grind": "~715μm",
+          "bloom": "40g / 30s",
+          "steep": "2:00",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "2:00",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:15",
+              "Done. If the drain runs past 3:45, go coarser next time."
+            ]
+          ],
+          "why": "Onyx's Origami takes 3:00 to finish. The Switch steeps with the valve closed, so the water cools in the cone and nothing agitates the bed. Run 206°F to make up for that, and grind 50μm coarser so the paper doesn't choke when you open the valve.",
+          "source": "Origami · 18g : 280g · 204°F · 665μm · 3:00",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "Cafec Cone",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "665μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "3:00",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 13,
+      "coffee": {
+        "name": "Krampus",
+        "origin": "Kenya",
+        "region": "Nyeri",
+        "variety": "SL28, SL34, Batian",
+        "process": "Dry Washed",
+        "tasting": [
+          "brûléed grapefruit",
+          "chocolate cake",
+          "baking spice",
+          "viscous"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "206°F",
+          "grind": "~780μm",
+          "bloom": "40g / 30s",
+          "steep": "2:00",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "2:00",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:15",
+              "Done. If the drain runs past 3:45, go coarser next time."
+            ]
+          ],
+          "why": "Onyx's Origami takes 2:40 to finish. The Switch steeps with the valve closed, so the water cools in the cone and nothing agitates the bed. Run 206°F to make up for that, and grind 50μm coarser so the paper doesn't choke when you open the valve.",
+          "source": "Origami · 18g : 280g · 204°F · 732μm · 2:40",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "Kalita 185",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "732μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "2:40",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 14,
+      "coffee": {
+        "name": "El Salvador Santa Rosa Honey",
+        "origin": "El Salvador",
+        "region": "Chalatenango",
+        "variety": "Pacamara",
+        "process": "Red Honey",
+        "tasting": [
+          "red grape",
+          "rose",
+          "mulberry",
+          "vanilla"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "206°F",
+          "grind": "~715μm",
+          "bloom": "40g / 30s",
+          "steep": "2:00",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "2:00",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:15",
+              "Done. If the drain runs past 3:45, go coarser next time."
+            ]
+          ],
+          "why": "Onyx's Origami takes 3:25 to finish. The Switch steeps with the valve closed, so the water cools in the cone and nothing agitates the bed. Run 206°F to make up for that, and grind 50μm coarser so the paper doesn't choke when you open the valve. You've had this before: day 9 of 2023 (3/5): \"Yummy. Another good honey coffee\".",
+          "source": "Origami · 18g : 280g · 204°F · 665μm · 3:25",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "v60 Cone",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "665μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "3:25",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 15,
+      "coffee": {
+        "name": "Colombia Gerson Zambrano Honey",
+        "origin": "Colombia",
+        "region": "Huila",
+        "variety": "Caturra",
+        "process": "Red Honey",
+        "tasting": [
+          "confectionary",
+          "grapefruit",
+          "kiwi",
+          "white flower"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "206°F",
+          "grind": "~755μm",
+          "bloom": "40g / 30s",
+          "steep": "2:00",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "2:00",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:15",
+              "Done. If the drain runs past 3:45, go coarser next time."
+            ]
+          ],
+          "why": "Onyx's Origami takes 3:35 to finish. The Switch steeps with the valve closed, so the water cools in the cone and nothing agitates the bed. Run 206°F to make up for that, and grind 50μm coarser so the paper doesn't choke when you open the valve.",
+          "source": "Origami · 18g : 280g · 204°F · 705μm · 3:35",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "Kalita 185",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "705μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "3:35",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 16,
+      "coffee": {
+        "name": "Panama Hacienda Barbara Catuai Natural",
+        "origin": "Panama",
+        "region": "Boquete",
+        "variety": "Catuai",
+        "process": "Natural",
+        "tasting": [
+          "blackberry compote",
+          "dark chocolate",
+          "raisin",
+          "spice"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "204°F",
+          "grind": "~710μm",
+          "bloom": "40g / 30s",
+          "steep": "1:45",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "1:45",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:00",
+              "Done. If the drain runs past 3:30, go coarser next time."
+            ]
+          ],
+          "why": "Natural coffees extract fast. With the valve closed the grounds sit in water the whole time, so keep Onyx's 204°F, grind about 40μm coarser, and drain early at 1:45 so the fruit stays bright and doesn't go muddy.",
+          "source": "Origami · 18g : 280g · 204°F · 670μm · 3:40",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "Kalita 185",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "670μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "3:40",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 17,
+      "coffee": {
+        "name": "Kenya Thunguri Natural",
+        "origin": "Kenya",
+        "region": "Mukurwe-ini, Nyeri County",
+        "variety": "SL28, SL34, Batian, Ruiru 11",
+        "process": "Natural",
+        "tasting": [
+          "raspberry",
+          "apricot",
+          "rhubarb",
+          "strawberry candy"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "204°F",
+          "grind": "~700μm",
+          "bloom": "40g / 30s",
+          "steep": "1:45",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "1:45",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:00",
+              "Done. If the drain runs past 3:30, go coarser next time."
+            ]
+          ],
+          "why": "Natural coffees extract fast. With the valve closed the grounds sit in water the whole time, so keep Onyx's 204°F, grind about 40μm coarser, and drain early at 1:45 so the fruit stays bright and doesn't go muddy.",
+          "source": "Origami · 18g : 280g · 204°F · 660μm · 3:20",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "Kalita 185",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "660μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "3:20",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 18,
+      "coffee": {
+        "name": "Mexico Santa Cruz Tonga",
+        "origin": "Mexico",
+        "region": "Chiapas",
+        "variety": "Bourbon, Marsellesa, Caturra",
+        "process": "Washed",
+        "tasting": [
+          "plum",
+          "tamarind",
+          "sweet pear",
+          "star anise"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "206°F",
+          "grind": "~830μm",
+          "bloom": "40g / 30s",
+          "steep": "2:00",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "2:00",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:15",
+              "Done. If the drain runs past 3:45, go coarser next time."
+            ]
+          ],
+          "why": "Onyx's Origami takes 3:30 to finish. The Switch steeps with the valve closed, so the water cools in the cone and nothing agitates the bed. Run 206°F to make up for that, and grind 50μm coarser so the paper doesn't choke when you open the valve.",
+          "source": "Origami · 18g : 280g · 204°F · 780μm · 3:30",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "Kalita 185",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "780μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "3:30",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 19,
+      "coffee": {
+        "name": "Colombia John Diaz Pink Bourbon",
+        "origin": "Colombia",
+        "region": "Huila",
+        "variety": "Pink Bourbon",
+        "process": "Washed",
+        "tasting": [
+          "confectionary",
+          "grapefruit",
+          "dried apple",
+          "round"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "206°F",
+          "grind": "~720μm",
+          "bloom": "40g / 30s",
+          "steep": "2:00",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "2:00",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:15",
+              "Done. If the drain runs past 3:45, go coarser next time."
+            ]
+          ],
+          "why": "Onyx's Origami takes 3:25 to finish. The Switch steeps with the valve closed, so the water cools in the cone and nothing agitates the bed. Run 206°F to make up for that, and grind 50μm coarser so the paper doesn't choke when you open the valve.",
+          "source": "Origami · 18g : 280g · 204°F · 670μm · 3:25",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "Cafec Cone",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "670μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "3:25",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 20,
+      "coffee": {
+        "name": "Ethiopia Faysel Abdosh Keramo",
+        "origin": "Ethiopia",
+        "region": "Sidama, Keramo",
+        "variety": "Landrace",
+        "process": "Washed",
+        "tasting": [
+          "pineapple",
+          "oolong tea",
+          "raisin",
+          "caramel"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "206°F",
+          "grind": "~800μm",
+          "bloom": "40g / 30s",
+          "steep": "2:15",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "2:15",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:30",
+              "Done. If the drain runs past 4:00, go coarser next time."
+            ]
+          ],
+          "why": "Onyx's Origami takes 3:50 to finish. The Switch steeps with the valve closed, so the water cools in the cone and nothing agitates the bed. Run 206°F to make up for that, and grind 60μm coarser so the paper doesn't choke when you open the valve. This one drains slowly even on the Origami, so give it a longer 2:15 steep.",
+          "source": "Origami · 18g : 280g · 204°F · 740μm · 3:50",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "v60 Cone",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "740μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "3:50",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 21,
+      "coffee": {
+        "name": "Colombia Jairo Arcila Strawberry",
+        "origin": "Colombia",
+        "region": "Armenia, Quindío",
+        "variety": "Castillo",
+        "process": "Strawberry Co-Ferment, Red Honey",
+        "tasting": [
+          "strawberry",
+          "red fruits",
+          "malt",
+          "vibrant"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "204°F",
+          "grind": "~740μm",
+          "bloom": "40g / 30s",
+          "steep": "1:45",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "1:45",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:00",
+              "Done. If the drain runs past 3:30, go coarser next time."
+            ]
+          ],
+          "why": "Strawberry Co-Ferment, Red Honey coffees extract fast. With the valve closed the grounds sit in water the whole time, so keep Onyx's 204°F, grind about 40μm coarser, and drain early at 1:45 so the fruit stays bright and doesn't go muddy.",
+          "source": "Origami · 18g : 280g · 204°F · 700μm · 2:50",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "v60 Cone",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "700μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "2:50",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 22,
+      "coffee": {
+        "name": "Colombia Edward Sandoval Chiroso",
+        "origin": "Colombia",
+        "region": "Tolima",
+        "variety": "Chiroso",
+        "process": "Washed",
+        "tasting": [
+          "grapefruit",
+          "prune",
+          "raw sugar",
+          "minerality"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "206°F",
+          "grind": "~770μm",
+          "bloom": "40g / 30s",
+          "steep": "2:15",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "2:15",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:30",
+              "Done. If the drain runs past 4:00, go coarser next time."
+            ]
+          ],
+          "why": "Onyx's Origami takes 4:00 to finish. The Switch steeps with the valve closed, so the water cools in the cone and nothing agitates the bed. Run 206°F to make up for that, and grind 60μm coarser so the paper doesn't choke when you open the valve. This one drains slowly even on the Origami, so give it a longer 2:15 steep.",
+          "source": "Origami · 18g : 280g · 204°F · 710μm · 4:00",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "v60 Cone",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "710μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "4:00",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 23,
+      "coffee": {
+        "name": "Guatemala El Socorro Maracaturra",
+        "origin": "Guatemala",
+        "region": "Palencia",
+        "variety": "Maracaturra",
+        "process": "Washed",
+        "tasting": [
+          "chamomile",
+          "raw sugar",
+          "apple",
+          "white flower"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "206°F",
+          "grind": "~845μm",
+          "bloom": "40g / 30s",
+          "steep": "2:15",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "2:15",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:30",
+              "Done. If the drain runs past 4:00, go coarser next time."
+            ]
+          ],
+          "why": "Onyx's Origami takes 3:40 to finish. The Switch steeps with the valve closed, so the water cools in the cone and nothing agitates the bed. Run 206°F to make up for that, and grind 60μm coarser so the paper doesn't choke when you open the valve. This one drains slowly even on the Origami, so give it a longer 2:15 steep. You've had this before: day 5 of 2024: \"Murky again with the fine grind. Needs a rebrew\".",
+          "source": "Origami · 18g : 280g · 204°F · 785μm · 3:40",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "v60 Cone",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "785μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "3:40",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
+        }
+      }
+    },
+    {
+      "day": 24,
+      "coffee": {
+        "name": "Panama Chevas Gesha",
+        "origin": "Panama",
+        "region": "Boquete",
+        "variety": "Gesha",
+        "process": "Washed",
+        "tasting": [
+          "white grape",
+          "jasmine",
+          "black tea",
+          "silky"
+        ],
+        "brew": "Hario Switch, 18g : 280g",
+        "rating": null,
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "206°F",
+          "grind": "~745μm",
+          "bloom": "40g / 30s",
+          "steep": "2:15",
+          "steps": [
+            [
+              "0:00",
+              "Valve closed. Pour 40g, swirl to wet all the grounds."
+            ],
+            [
+              "0:30",
+              "Pour to 280g in one steady spiral. Gentle swirl."
+            ],
+            [
+              "2:15",
+              "Open the valve and let it drain."
+            ],
+            [
+              "~3:30",
+              "Done. If the drain runs past 4:00, go coarser next time."
+            ]
+          ],
+          "why": "Onyx's Origami takes 4:05 to finish. The Switch steeps with the valve closed, so the water cools in the cone and nothing agitates the bed. Run 206°F to make up for that, and grind 60μm coarser so the paper doesn't choke when you open the valve. This one drains slowly even on the Origami, so give it a longer 2:15 steep.",
+          "source": "Origami · 18g : 280g · 204°F · 685μm · 4:05",
+          "onyx": {
+            "brewer": "Origami",
+            "filter": "Cafec Cone",
+            "temp": "204°F",
+            "dose": "18g",
+            "water": "280g",
+            "grind": "685μm",
+            "pours": [
+              [
+                "0:00",
+                "bloom",
+                40
+              ],
+              [
+                "0:30",
+                "spiral",
+                120
+              ],
+              [
+                "1:00",
+                "spiral",
+                200
+              ],
+              [
+                "1:30",
+                "spiral",
+                280
+              ]
+            ],
+            "drain": "4:05",
+            "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
+          }
         }
       }
     }

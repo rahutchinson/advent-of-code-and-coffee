@@ -50,3 +50,15 @@ Add `data/<year>.json` (copy the current one) and put the year first in `data/ye
 ```sh
 python3 -m http.server
 ```
+
+## Brew guides → Hario Switch
+
+`tools/onyx_to_switch.py` takes the text of Onyx's advent brew-guide page and fills each day's coffee
+(name, region, variety, process, tasting notes) plus a Switch conversion of the Origami recipe. It never
+overwrites a coffee you've already rated, noted, or hand-tuned.
+
+```sh
+python3 tools/onyx_to_switch.py guide.txt data/2026.json data/2023.json data/2024.json
+```
+
+All 24 days are in the data file, but the page hides each one until its door opens.
