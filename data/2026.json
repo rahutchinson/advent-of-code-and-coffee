@@ -13,13 +13,32 @@
         "solution": ""
       },
       "coffee": {
-        "name": "",
-        "origin": "",
-        "process": "",
-        "tasting": [],
-        "brew": "",
+        "name": "Colombia Aponte Village Honey",
+        "origin": "Colombia",
+        "region": "Nariño",
+        "variety": "Field Blend",
+        "process": "Red Honey",
+        "tasting": ["honeycrisp apple", "butterscotch", "cherry", "vanilla"],
+        "brew": "Hario Switch, 18g : 280g",
         "rating": null,
-        "notes": ""
+        "notes": "",
+        "recipe": {
+          "brewer": "Hario Switch",
+          "dose": "18g",
+          "water": "280g",
+          "temp": "206°F",
+          "grind": "~720μm",
+          "bloom": "40g / 30s",
+          "steep": "2:00",
+          "steps": [
+            ["0:00", "Valve closed. Pour 40g, swirl to wet all the grounds."],
+            ["0:30", "Pour to 280g in one steady spiral. Gentle swirl."],
+            ["2:00", "Open the valve and let it drain."],
+            ["~3:15", "Done. If the drain runs past 3:45, go coarser next time."]
+          ],
+          "why": "Onyx's card is for the Origami: 204°F, 672μm, bloom then three spiral pours, done by 4:20. The Switch steeps with the valve closed, so the water cools in the cone and nothing agitates the bed. Run 2°F hotter to make up for that, and grind one step coarser so the paper doesn't choke when you open the valve. You had this farm on day 4 of 2023 and your first batch was too fine.",
+          "source": "Origami · 18g : 280g · 204°F · 672μm · 4:20"
+        }
       }
     }
   ]

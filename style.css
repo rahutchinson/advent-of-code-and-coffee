@@ -193,3 +193,14 @@ a:hover { color: var(--crema); }
   .calendar { grid-template-columns: repeat(4, 1fr); }
   .door .num { font-size: 24px; }
 }
+
+/* ── recipe ── */
+.pane-recipe { grid-column: 1 / -1; }
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
+.spec { border: 1px dashed var(--grounds); padding: 4px 10px 6px; display: grid; }
+.spec b { font: 26px/1.1 var(--crt); color: var(--steam); font-weight: 400; }
+.steps { list-style: none; margin: 14px 0 0; padding: 0; }
+.steps li { display: grid; grid-template-columns: 6ch 3ch 1fr; gap: 0 6px; }
+.r-t { color: var(--star); text-align: right; }
+.r-rail { color: var(--grounds); }
+.r-src { margin: 8px 0 0; font-size: 13px; }

@@ -234,7 +234,8 @@
       const x = e.coffee;
       const scale = coffee.ratingScale;
       c += `<p class="title-big">${esc(x.name || "Unnamed cup")}</p><dl class="kv">`;
-      if (x.origin) c += `<dt>origin</dt><dd>${esc(x.origin)}</dd>`;
+      if (x.origin) c += `<dt>origin</dt><dd>${esc(x.origin)}${x.region ? ` <span class="dim">${esc(x.region)}</span>` : ""}</dd>`;
+      if (x.variety) c += `<dt>variety</dt><dd>${esc(x.variety)}</dd>`;
       if (x.process) c += `<dt>process</dt><dd>${esc(x.process)}</dd>`;
       if (x.tasting?.length) c += `<dt>tasting</dt><dd class="chips">${x.tasting.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</dd>`;
       if (x.aroma) c += `<dt>aroma</dt><dd>${esc(x.aroma)}</dd>`;
@@ -244,7 +245,24 @@
       if (x.notes) c += `<p class="notes">${esc(x.notes)}</p>`;
     }
     c += `</fieldset>`;
-    $("#detail").innerHTML = a + c;
+
+    // recipe pane
+    let r = "";
+    const rec = open && d <= coffee.days && e.coffee?.recipe;
+    if (rec) {
+      const spec = [["dose", rec.dose], ["water", rec.water], ["temp", rec.temp], ["grind", rec.grind], ["bloom", rec.bloom], ["steep", rec.steep]]
+        .filter(([, v]) => v)
+        .map(([k, v]) => `<div class="spec"><span class="dim">${k}</span><b>${esc(v)}</b></div>`).join("");
+      const steps = (rec.steps || [])
+        .map(([t, s], i, arr) => `<li><span class="r-t">${esc(t)}</span><span class="r-rail">${i === arr.length - 1 ? "└─" : "├─"}</span><span>${esc(s)}</span></li>`).join("");
+      r = `<fieldset class="pane pane-recipe"><legend>recipe <span class="dim">${esc(rec.brewer || "")}</span></legend>
+        <div class="specs">${spec}</div>
+        <ol class="steps">${steps}</ol>
+        ${rec.why ? `<p class="notes">${esc(rec.why)}</p>` : ""}
+        ${rec.source ? `<p class="r-src dim">converted from ${esc(rec.source)}</p>` : ""}
+      </fieldset>`;
+    }
+    $("#detail").innerHTML = a + c + r;
   }
 
   // ── ledger ──
