@@ -11,6 +11,18 @@ Live at **https://rahutchinson.github.io/advent-of-code-and-coffee/**
 
 Solutions live in [rahutchinson/advent-of-code](https://github.com/rahutchinson/advent-of-code).
 
+## Rating brews
+
+Each coffee gets two brews. Open a day, hit **Rate brew 1**, and fill in grind, temp, steep, when it
+finished, a 1–10 rating and whether it tasted sour or bitter. Brew 2 opens pre-filled with a suggested
+adjustment based on brew 1. The coffee's overall rating is the average of its rated brews.
+
+Saving commits straight to `data/<year>.json` through the GitHub API. The first save asks for a
+[fine-grained token](https://github.com/settings/personal-access-tokens/new) with **Contents: read and
+write** on this repo only. It's kept in that browser's localStorage ("Forget GitHub token" clears it).
+Every github.io page under your account shares that storage, which is why the token should be scoped
+to this one repo.
+
 ## Logging a day
 
 Edit `data/<year>.json` and push. Every field is optional, so log what you have:

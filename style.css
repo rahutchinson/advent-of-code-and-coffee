@@ -214,3 +214,57 @@ a:hover { color: var(--crema); }
   .r-cols { grid-template-columns: 1fr; gap: 14px; }
   .r-orig { border-left: 0; padding-left: 0; border-top: 1px dashed var(--grounds); padding-top: 10px; }
 }
+
+/* ── brews ── */
+.pane-brews { grid-column: 1 / -1; }
+.brews { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.brew { border: 1px dashed var(--grounds); padding: 10px 12px 12px; min-width: 0; }
+.brew-form { border-style: solid; border-color: var(--star); }
+.b-head { margin: 0 0 6px; color: var(--star); }
+.b-hint { margin: 0 0 10px; color: var(--steam); }
+.b-saved { margin: 0 0 8px; color: var(--pine); }
+.b-score { margin: 0; font-size: 18px; }
+.b-score b { font: 34px/1 var(--crt); color: var(--cherry); font-weight: 400; margin-left: 6px; }
+.b-taste { margin: 4px 0 8px; letter-spacing: 1px; }
+.b-mark { color: var(--star); }
+.brew .kv { grid-template-columns: 8ch 1fr; }
+.brew > button, .b-forget { margin-top: 10px; }
+
+.pane-brews button {
+  font: inherit; cursor: pointer; padding: 2px 12px;
+  background: var(--star); color: var(--espresso); border: 1px solid var(--star);
+}
+.pane-brews button.ghost { background: none; color: var(--crema); border-color: var(--grounds); }
+.pane-brews button.ghost:hover { border-color: var(--husk); }
+.pane-brews button:disabled { opacity: .5; cursor: progress; }
+
+.b-fields { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.b-field { display: grid; gap: 2px; color: var(--husk); min-width: 0; }
+.b-field input, .b-field textarea {
+  font: inherit; color: var(--crema); background: var(--espresso);
+  border: 1px solid var(--grounds); padding: 3px 6px; width: 100%; min-width: 0; resize: vertical;
+}
+.b-field input:focus, .b-field textarea:focus { border-color: var(--star); outline: none; }
+.b-notes, .b-token { margin-top: 10px; }
+.b-group { border: 0; padding: 0; margin: 10px 0 0; min-width: 0; }
+.b-group legend { color: var(--husk); padding: 0; margin-bottom: 4px; }
+.cells { display: flex; gap: 3px; flex-wrap: wrap; }
+.cell, .t-opt { position: relative; cursor: pointer; }
+.cell input, .t-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.cell span {
+  display: block; width: 2.6ch; text-align: center; padding: 2px 0;
+  border: 1px solid var(--grounds); color: var(--husk);
+}
+.cell.on span { background: var(--cherry); border-color: var(--cherry); color: var(--espresso); }
+.cell input:checked + span { outline: 1px solid var(--crema); outline-offset: 1px; }
+.t-opts { display: flex; flex-wrap: wrap; gap: 4px; }
+.t-opt span { display: block; padding: 1px 8px; border: 1px solid var(--grounds); color: var(--husk); }
+.t-opt input:checked + span { border-color: var(--star); color: var(--star); }
+.cell input:focus-visible + span, .t-opt input:focus-visible + span { outline: 2px solid var(--star); outline-offset: 2px; }
+.b-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 12px; }
+.b-status { color: var(--steam); }
+
+@media (max-width: 800px) {
+  .brews { grid-template-columns: 1fr; }
+  .b-fields { grid-template-columns: 1fr 1fr; }
+}
