@@ -220,6 +220,7 @@ a:hover { color: var(--crema); }
 .brews { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .brew { border: 1px dashed var(--grounds); padding: 10px 12px 12px; min-width: 0; }
 .brew-form { border-style: solid; border-color: var(--star); }
+.brew-espresso { grid-column: 1 / -1; }
 .b-head { margin: 0 0 6px; color: var(--star); }
 .b-hint { margin: 0 0 10px; color: var(--steam); }
 .b-saved { margin: 0 0 8px; color: var(--pine); }

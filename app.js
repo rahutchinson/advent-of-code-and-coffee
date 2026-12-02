@@ -316,6 +316,13 @@
   const toSecs = (t) => { const m = String(t ?? "").match(/(\d+):(\d\d)/); return m ? +m[1] * 60 + +m[2] : null; };
   const mmss = (n) => `${Math.floor(n / 60)}:${pad(n % 60)}`;
 
+  // Brews 1-2 are the Switch filter brews; brew 3 is a small Picopresso shot on the hand grinder.
+  const ESPRESSO = 2;
+  const FILTER_FIELDS = [["grind", "grind", "720μm"], ["temp", "temp", "206°F"], ["steep", "steep", "2:00"], ["drain", "done at", "3:15"]];
+  const ESPRESSO_FIELDS = [["grind", "grind", "12 clicks"], ["dose", "dose", "10g"], ["yield", "yield", "20g"], ["time", "time", "0:28"]];
+  const fieldsFor = (i) => (i === ESPRESSO ? ESPRESSO_FIELDS : FILTER_FIELDS);
+  const brewLabel = (i) => (i === ESPRESSO ? "Espresso" : `Brew ${i + 1}`);
+
   function recipeDefaults(rec) {
     return { grind: (rec?.grind || "").replace(/^~/, ""), temp: rec?.temp || "", steep: rec?.steep || "", drain: "" };
   }
@@ -359,18 +366,21 @@
     const saved = (c.brews || [])[i];
     const prev = i === 1 ? (c.brews || [])[0] : null;
     const hint = OWNER && i === 1 && !saved ? suggestion(prev, rec) : null;
-    const label = `Brew ${i + 1}`;
+    const label = brewLabel(i);
+    const espresso = i === ESPRESSO;
+    const cls = espresso ? " brew-espresso" : "";
+    const sub = espresso ? ` <span class="dim">Picopresso · hand grinder</span>` : "";
 
     if (OWNER && state.editing === i) {
-      const v = saved || (hint ? { ...hint } : recipeDefaults(rec));
+      const v = saved || (hint ? { ...hint } : espresso ? {} : recipeDefaults(rec));
       const field = (name, text, ph) =>
         `<label class="b-field"><span>${text}</span><input name="${name}" value="${esc(v[name] || "")}" placeholder="${ph}" autocomplete="off"></label>`;
       const taste = TASTE.map(([k, t]) =>
         `<label class="t-opt"><input type="radio" name="taste" value="${k}" ${saved && saved.taste === k ? "checked" : ""}><span>${t}</span></label>`).join("");
-      return `<form class="brew brew-form" data-brew-form="${i}">
-        <p class="b-head">${label}</p>
+      return `<form class="brew brew-form${cls}" data-brew-form="${i}">
+        <p class="b-head">${label}${sub}</p>
         ${hint ? `<p class="b-hint">${esc(hint.text)}</p>` : ""}
-        <div class="b-fields">${field("grind", "grind", "720μm")}${field("temp", "temp", "206°F")}${field("steep", "steep", "2:00")}${field("drain", "done at", "3:15")}</div>
+        <div class="b-fields">${fieldsFor(i).map(([k, t, ph]) => field(k, t, ph)).join("")}</div>
         <fieldset class="b-group"><legend>rating</legend><div class="cells">${cells("rating", 10, saved?.rating ?? null)}</div></fieldset>
         <fieldset class="b-group"><legend>taste</legend><div class="t-opts">${taste}</div></fieldset>
         <label class="b-field b-notes"><span>notes</span><textarea name="notes" rows="2">${esc(v.notes || "")}</textarea></label>
@@ -379,10 +389,10 @@
     }
 
     if (saved) {
-      const kv = [["grind", saved.grind], ["temp", saved.temp], ["steep", saved.steep], ["done at", saved.drain]]
+      const kv = fieldsFor(i).map(([k, t]) => [t, saved[k]])
         .filter(([, x]) => x).map(([k, x]) => `<dt>${k}</dt><dd>${esc(x)}</dd>`).join("");
-      return `<div class="brew">
-        <p class="b-head">${label} <span class="dim">${esc(saved.date || "")}</span></p>
+      return `<div class="brew${cls}">
+        <p class="b-head">${label}${sub} <span class="dim">${esc(saved.date || "")}</span></p>
         <p class="b-score">${bar(saved.rating, 10, 10, "on-red")} <b>${saved.rating}</b><span class="dim">/10</span></p>
         ${saved.taste != null ? `<p class="b-taste">${tasteLine(saved.taste)}</p>` : ""}
         <dl class="kv">${kv}</dl>
@@ -391,17 +401,19 @@
       </div>`;
     }
 
-    if (!OWNER) return `<div class="brew brew-empty"><p class="b-head">${label}</p><p class="empty">Not brewed yet.</p></div>`;
-    return `<div class="brew brew-empty">
-      <p class="b-head">${label}</p>
-      ${hint ? `<p class="b-hint">${esc(hint.text)}</p>` : `<p class="empty">${i === 0 ? "Brew it to the recipe above, then rate it." : "Not brewed yet. Rate brew 1 first to get a suggestion."}</p>`}
+    if (!OWNER) return `<div class="brew brew-empty${cls}"><p class="b-head">${label}${sub}</p><p class="empty">Not brewed yet.</p></div>`;
+    const emptyText = espresso ? "Pull a small shot on the Picopresso, then rate it."
+      : i === 0 ? "Brew it to the recipe above, then rate it." : "Not brewed yet. Rate brew 1 first to get a suggestion.";
+    return `<div class="brew brew-empty${cls}">
+      <p class="b-head">${label}${sub}</p>
+      ${hint ? `<p class="b-hint">${esc(hint.text)}</p>` : `<p class="empty">${emptyText}</p>`}
       <button type="button" data-brew-edit="${i}">Rate ${label.toLowerCase()}</button>
     </div>`;
   }
 
   function brewsPane(c) {
-    return `<fieldset class="pane pane-brews"><legend>brews <span class="dim">two per coffee</span></legend>
-      <div class="brews">${brewCard(0, c)}${brewCard(1, c)}</div>
+    return `<fieldset class="pane pane-brews"><legend>brews <span class="dim">two filter + one espresso</span></legend>
+      <div class="brews">${brewCard(0, c)}${brewCard(1, c)}${brewCard(ESPRESSO, c)}</div>
     </fieldset>`;
   }
 
@@ -451,13 +463,15 @@
     const rating = +fd.get("rating");
     if (!rating) { form.querySelector(".b-status").textContent = "Pick a rating from 1 to 10."; return; }
     const brew = { rating };
-    for (const k of ["grind", "temp", "steep", "drain", "notes"]) brew[k] = String(fd.get(k) || "");
+    for (const [k] of fieldsFor(i)) brew[k] = String(fd.get(k) || "");
+    brew.notes = String(fd.get("notes") || "");
+    if (i === ESPRESSO) brew.method = "picopresso";
     if (fd.get("taste") !== null) brew.taste = +fd.get("taste");
     const old = (entry(state.sel).coffee?.brews || [])[i];
     if (old?.date) brew.date = old.date;
     submitForm(form, "/api/brew", { year: state.year, day: state.sel, idx: i, brew }, () => {
       document.querySelector(`.pane-brews .brews > :nth-child(${i + 1}) .b-head`)
-        ?.insertAdjacentHTML("afterend", `<p class="b-saved" role="status">Saved brew ${i + 1}.</p>`);
+        ?.insertAdjacentHTML("afterend", `<p class="b-saved" role="status">Saved ${brewLabel(i).toLowerCase()}.</p>`);
     });
   }
 

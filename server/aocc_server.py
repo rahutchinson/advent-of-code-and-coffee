@@ -92,7 +92,7 @@ def apply_brew(body):
     year, day, idx = int(body["year"]), int(body["day"]), int(body["idx"])
     b = body["brew"]
     rating = int(b["rating"])
-    if year not in years() or not 1 <= day <= 31 or idx not in (0, 1) or not 1 <= rating <= 10:
+    if year not in years() or not 1 <= day <= 31 or idx not in (0, 1, 2) or not 1 <= rating <= 10:
         raise ValueError("year, day, brew number or rating out of range")
     taste = b.get("taste")
     if taste is not None:
@@ -103,7 +103,8 @@ def apply_brew(body):
         "date": text(b.get("date"), 10) or time.strftime("%Y-%m-%d"),
         "rating": rating,
         "taste": taste,
-        **{k: text(b.get(k), 40) for k in ("grind", "temp", "steep", "drain")},
+        # brews 0-1 are filter (grind/temp/steep/drain); brew 2 is espresso (grind/dose/yield/time)
+        **{k: text(b.get(k), 40) for k in ("grind", "temp", "steep", "drain", "dose", "yield", "time", "method")},
         "notes": text(b.get("notes")),
     })
     with write_lock:
@@ -111,11 +112,11 @@ def apply_brew(body):
         e = entry_for(data, day)
         coffee = e.setdefault("coffee", {})
         brews = coffee.get("brews") or []
-        while len(brews) < 2:
+        while len(brews) < max(2, idx + 1):
             brews.append(None)
         brews[idx] = brew
         coffee["brews"] = brews
-        save(year, data, f"Day {day}: brew {idx + 1} rated {rating}/10")
+        save(year, data, f"Day {day}: {'espresso' if idx == 2 else f'brew {idx + 1}'} rated {rating}/10")
         return data
 
 

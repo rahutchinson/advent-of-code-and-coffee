@@ -42,7 +42,9 @@ Deploy or update it with `server/deploy.sh` (needs Tailscale SSH approval the fi
 
 Each coffee gets two brews. On the private site, open a day and hit **Rate brew 1**: grind, temp,
 steep, when it finished, a 1–10 rating, and whether it tasted sour or bitter. Brew 2 opens pre-filled
-with a suggested adjustment based on brew 1. The coffee's overall rating is the average of its brews.
+with a suggested adjustment based on brew 1. A third slot, **Espresso**, logs a small Picopresso
+shot on the hand grinder: grind (clicks), dose, yield and shot time, plus the same rating and taste.
+The coffee's overall rating is the average of all its rated brews, espresso included.
 **Edit puzzle** on the same page logs the title, stars, difficulty, notes and solution link.
 
 ## Logging a day
