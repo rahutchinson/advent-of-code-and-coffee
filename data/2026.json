@@ -316,7 +316,15 @@
             "drain": "2:45",
             "notes": "Light. Needs finer grind"
           },
-          null
+          {
+            "date": "2026-12-03",
+            "rating": 8,
+            "taste": 0,
+            "grind": "660μm",
+            "temp": "203°F",
+            "steep": "0:00",
+            "drain": "4:00"
+          }
         ]
       }
     },
