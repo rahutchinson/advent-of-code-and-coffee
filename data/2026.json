@@ -326,6 +326,14 @@
             "drain": "4:00"
           }
         ]
+      },
+      "aoc": {
+        "stars": 2,
+        "started": true,
+        "language": "Go",
+        "solution": "https://github.com/rahutchinson/advent-of-code/tree/main/2026/day3",
+        "firstCommit": "2026-12-03T10:50:58-06:00",
+        "lastCommit": "2026-12-03T10:50:58-06:00"
       }
     },
     {
