@@ -202,7 +202,21 @@
             "drain": "3:20",
             "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
           }
-        }
+        },
+        "brews": [
+          null,
+          null,
+          {
+            "date": "2026-12-03",
+            "rating": 6,
+            "grind": "10",
+            "dose": "10",
+            "yield": "20",
+            "time": "30",
+            "method": "picopresso",
+            "notes": "Picopresso rushed and no tamper!"
+          }
+        ]
       },
       "aoc": {
         "stars": 2,
