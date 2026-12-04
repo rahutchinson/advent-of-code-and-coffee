@@ -430,7 +430,11 @@
         "title": "Perilous Pier",
         "stars": 2,
         "notes": "",
-        "solution": "https://github.com/rahutchinson/advent-of-code/tree/main/2026/day4"
+        "solution": "https://github.com/rahutchinson/advent-of-code/tree/main/2026/day4",
+        "started": true,
+        "language": "Go",
+        "firstCommit": "2026-12-04T17:30:18-06:00",
+        "lastCommit": "2026-12-04T17:30:18-06:00"
       }
     },
     {
