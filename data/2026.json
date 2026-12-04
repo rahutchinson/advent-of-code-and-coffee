@@ -425,6 +425,12 @@
           },
           null
         ]
+      },
+      "aoc": {
+        "title": "Perilous Pier",
+        "stars": 2,
+        "notes": "",
+        "solution": "https://github.com/rahutchinson/advent-of-code/tree/main/2026/day4"
       }
     },
     {
