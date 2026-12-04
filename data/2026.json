@@ -413,7 +413,18 @@
             "drain": "3:10",
             "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
           }
-        }
+        },
+        "brews": [
+          {
+            "date": "2026-12-04",
+            "rating": 9,
+            "taste": 0,
+            "grind": "735μm",
+            "temp": "198°F",
+            "notes": "batch brew"
+          },
+          null
+        ]
       }
     },
     {
