@@ -322,6 +322,9 @@
   const ESPRESSO_FIELDS = [["grind", "grind", "12 clicks"], ["dose", "dose", "10g"], ["yield", "yield", "20g"], ["time", "time", "0:28"]];
   const fieldsFor = (i) => (i === ESPRESSO ? ESPRESSO_FIELDS : FILTER_FIELDS);
   const brewLabel = (i) => (i === ESPRESSO ? "Espresso" : `Brew ${i + 1}`);
+  // How a filter brew was made. Brews saved before this existed have no method: they were Switch brews.
+  const METHODS = [["switch", "Hario Switch"], ["batch", "batch brew"]];
+  const methodName = (m) => (METHODS.find(([k]) => k === m) || METHODS[0])[1];
 
   function recipeDefaults(rec) {
     return { grind: (rec?.grind || "").replace(/^~/, ""), temp: rec?.temp || "", steep: rec?.steep || "", drain: "" };
@@ -369,7 +372,8 @@
     const label = brewLabel(i);
     const espresso = i === ESPRESSO;
     const cls = espresso ? " brew-espresso" : "";
-    const sub = espresso ? ` <span class="dim">Picopresso · hand grinder</span>` : "";
+    const sub = espresso ? ` <span class="dim">Picopresso · hand grinder</span>`
+      : saved && !(OWNER && state.editing === i) ? ` <span class="dim">${esc(methodName(saved.method))}</span>` : "";
 
     if (OWNER && state.editing === i) {
       const v = saved || (hint ? { ...hint } : espresso ? {} : recipeDefaults(rec));
@@ -377,9 +381,12 @@
         `<label class="b-field"><span>${text}</span><input name="${name}" value="${esc(v[name] || "")}" placeholder="${ph}" autocomplete="off"></label>`;
       const taste = TASTE.map(([k, t]) =>
         `<label class="t-opt"><input type="radio" name="taste" value="${k}" ${saved && saved.taste === k ? "checked" : ""}><span>${t}</span></label>`).join("");
+      const method = espresso ? "" : `<fieldset class="b-group"><legend>method</legend><div class="t-opts">${METHODS.map(([k, t]) =>
+        `<label class="t-opt"><input type="radio" name="method" value="${k}" ${(v.method || "switch") === k ? "checked" : ""}><span>${t}</span></label>`).join("")}</div></fieldset>`;
       return `<form class="brew brew-form${cls}" data-brew-form="${i}">
         <p class="b-head">${label}${sub}</p>
         ${hint ? `<p class="b-hint">${esc(hint.text)}</p>` : ""}
+        ${method}
         <div class="b-fields">${fieldsFor(i).map(([k, t, ph]) => field(k, t, ph)).join("")}</div>
         <fieldset class="b-group"><legend>rating</legend><div class="cells">${cells("rating", 10, saved?.rating ?? null)}</div></fieldset>
         <fieldset class="b-group"><legend>taste</legend><div class="t-opts">${taste}</div></fieldset>
@@ -465,7 +472,7 @@
     const brew = { rating };
     for (const [k] of fieldsFor(i)) brew[k] = String(fd.get(k) || "");
     brew.notes = String(fd.get("notes") || "");
-    if (i === ESPRESSO) brew.method = "picopresso";
+    brew.method = i === ESPRESSO ? "picopresso" : String(fd.get("method") || "switch");
     if (fd.get("taste") !== null) brew.taste = +fd.get("taste");
     const old = (entry(state.sel).coffee?.brews || [])[i];
     if (old?.date) brew.date = old.date;
