@@ -514,7 +514,17 @@
             "drain": "3:50",
             "pourSummary": "40g at 0:00, 120g at 0:30, 200g at 1:00, 280g at 1:30"
           }
-        }
+        },
+        "brews": [
+          {
+            "date": "2026-12-05",
+            "rating": 7,
+            "taste": 0,
+            "method": "batch",
+            "notes": "batch brew"
+          },
+          null
+        ]
       },
       "aoc": {
         "title": "Rhythmic Factory",
